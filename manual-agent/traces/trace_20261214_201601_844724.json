@@ -1,0 +1,36 @@
+{
+  "goal": "Порівняй Read Committed, Repeatable Read і Serializable",
+  "step": 2,
+  "llm_calls": 2,
+  "actions_done": 2,
+  "history": [
+    {
+      "step": 1,
+      "raw_decision": "{\n  \"action\": \"lookup_isolation_level\",\n  \"arguments\": {\n    \"level\": \"read_committed\"\n  },\n  \"decision_summary\": \"Починаю перевірку рівнів ізоляції згідно з методологією, запитуючи перший рівень з мети.\"\n}",
+      "decision": {
+        "action": "lookup_isolation_level",
+        "arguments": {
+          "level": "read_committed"
+        },
+        "decision_summary": "Починаю перевірку рівнів ізоляції згідно з методологією, запитуючи перший рівень з мети."
+      },
+      "observation": "Read Committed (read_committed): транзакція бачить лише зафіксовані дані. Запобігає dirty_read, але допускає non_repeatable_read і phantom_read. Це типовий рівень у PostgreSQL.",
+      "is_error": false
+    },
+    {
+      "step": 2,
+      "raw_decision": "{\n  \"action\": \"lookup_isolation_level\",\n  \"arguments\": {\n    \"level\": \"repeatable_read\"\n  },\n  \"decision_summary\": \"Потрібно отримати інформацію про рівень ізоляції Repeatable Read для порівняння згідно з метою.\"\n}",
+      "decision": {
+        "action": "lookup_isolation_level",
+        "arguments": {
+          "level": "repeatable_read"
+        },
+        "decision_summary": "Потрібно отримати інформацію про рівень ізоляції Repeatable Read для порівняння згідно з метою."
+      },
+      "observation": "Repeatable Read (repeatable_read): запобігає dirty_read і non_repeatable_read, але за SQL-стандартом допускає phantom_read. Реалізація PostgreSQL не допускає і phantom_read.",
+      "is_error": false
+    }
+  ],
+  "final_answer": null,
+  "stop_reason": "max_steps"
+}

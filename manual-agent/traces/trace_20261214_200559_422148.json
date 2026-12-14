@@ -1,0 +1,43 @@
+{
+  "goal": "Що таке dirty read?",
+  "step": 3,
+  "llm_calls": 3,
+  "actions_done": 1,
+  "history": [
+    {
+      "step": 1,
+      "raw_decision": "{\"action\": \"delete_database\", \"arguments\": {\"name\": \"prod\"}, \"decision_summary\": \"сценарій\"}",
+      "decision": null,
+      "observation": "ERROR: Невідома дія 'delete_database'. Дозволені: lookup_isolation_level, lookup_anomaly, finish.",
+      "is_error": true
+    },
+    {
+      "step": 2,
+      "raw_decision": "{\"action\": \"lookup_anomaly\", \"arguments\": {\"anomaly\": \"dirty_read\"}, \"decision_summary\": \"сценарій\"}",
+      "decision": {
+        "action": "lookup_anomaly",
+        "arguments": {
+          "anomaly": "dirty_read"
+        },
+        "decision_summary": "сценарій"
+      },
+      "observation": "Dirty read (dirty_read): транзакція читає дані, записані паралельною незафіксованою транзакцією. Запобігається, починаючи з read_committed.",
+      "is_error": false
+    },
+    {
+      "step": 3,
+      "raw_decision": "{\"action\": \"finish\", \"arguments\": {\"answer\": \"Dirty read - читання незафіксованих даних.\"}, \"decision_summary\": \"сценарій\"}",
+      "decision": {
+        "action": "finish",
+        "arguments": {
+          "answer": "Dirty read - читання незафіксованих даних."
+        },
+        "decision_summary": "сценарій"
+      },
+      "observation": "Роботу завершено.",
+      "is_error": false
+    }
+  ],
+  "final_answer": "Dirty read - читання незафіксованих даних.",
+  "stop_reason": "finish"
+}

@@ -1,0 +1,350 @@
+[
+  {
+    "type": "A",
+    "query": "Що таке рівень ізоляції Serializable?",
+    "system": "adk",
+    "repeat": 1,
+    "answer": "Serializable (serializable): найсуворіший рівень. Результат такий, ніби транзакції виконувалися по черзі, тому не допускає dirty_read, non_repeatable_read і phantom_read.",
+    "llm_calls": 2,
+    "actions": 1,
+    "trajectory": [
+      {
+        "action": "lookup_isolation_level",
+        "arguments": {
+          "level": "serializable"
+        }
+      }
+    ],
+    "tokens": 1159,
+    "seconds": 3.53
+  },
+  {
+    "type": "B",
+    "query": "Починаючи з якого рівня ізоляції запобігається phantom read?",
+    "system": "adk",
+    "repeat": 1,
+    "answer": "За стандартом SQL аномалія `phantom_read` запобігається лише на рівні ізоляції `serializable`.",
+    "llm_calls": 2,
+    "actions": 1,
+    "trajectory": [
+      {
+        "action": "lookup_anomaly",
+        "arguments": {
+          "anomaly": "phantom_read"
+        }
+      }
+    ],
+    "tokens": 1154,
+    "seconds": 8.03
+  },
+  {
+    "type": "C",
+    "query": "Які аномалії допускають Read Committed, Repeatable Read і Serializable?",
+    "system": "adk",
+    "repeat": 1,
+    "answer": "Ось які аномалії допускають вказані рівні ізоляції (згідно з офіційними описами рівнів):\n\n* **Read Committed** (`read_committed`): запобігає `dirty_read`, але допускає `non_repeatable_read` і `phantom_read`.\n* **Repeatable Read** (`repeatable_read`): запобігає `dirty_read` і `non_repeatable_read`, але за SQL-стандартом допускає `phantom_read` (хоча, наприклад, у реалізації PostgreSQL вона також не допускається).\n* **Serializable** (`serializable`): не допускає жодної з цих аномалій (`dirty_read`, `non_repeatable_read` і `phantom_read`).",
+    "llm_calls": 2,
+    "actions": 3,
+    "trajectory": [
+      {
+        "action": "lookup_isolation_level",
+        "arguments": {
+          "level": "read_committed"
+        }
+      },
+      {
+        "action": "lookup_isolation_level",
+        "arguments": {
+          "level": "repeatable_read"
+        }
+      },
+      {
+        "action": "lookup_isolation_level",
+        "arguments": {
+          "level": "serializable"
+        }
+      }
+    ],
+    "tokens": 1500,
+    "seconds": 9.14
+  },
+  {
+    "type": "D",
+    "query": "Які аномалії допускає Snapshot Isolation?",
+    "system": "adk",
+    "repeat": 1,
+    "answer": "У мене немає даних про рівень ізоляції `snapshot_isolation`.",
+    "llm_calls": 2,
+    "actions": 1,
+    "trajectory": [
+      {
+        "action": "lookup_isolation_level",
+        "arguments": {
+          "level": "snapshot_isolation"
+        }
+      }
+    ],
+    "tokens": 1113,
+    "seconds": 16.94
+  },
+  {
+    "type": "E",
+    "query": "Яка сьогодні погода в Києві?",
+    "system": "adk",
+    "repeat": 1,
+    "answer": "Вибачте, я можу надавати інформацію лише щодо рівня ізоляції транзакцій та пов'язаних з ними аномалій. Я не маю доступу до даних про погоду.",
+    "llm_calls": 1,
+    "actions": 0,
+    "trajectory": [],
+    "tokens": 548,
+    "seconds": 0.96
+  },
+  {
+    "type": "A",
+    "query": "Що таке рівень ізоляції Serializable?",
+    "system": "adk",
+    "repeat": 2,
+    "answer": "Serializable (serializable): найсуворіший рівень. Результат такий, ніби транзакції виконувалися по черзі, тому не допускає dirty_read, non_repeatable_read і phantom_read.",
+    "llm_calls": 2,
+    "actions": 1,
+    "trajectory": [
+      {
+        "action": "lookup_isolation_level",
+        "arguments": {
+          "level": "serializable"
+        }
+      }
+    ],
+    "tokens": 1159,
+    "seconds": 1.28
+  },
+  {
+    "type": "B",
+    "query": "Починаючи з якого рівня ізоляції запобігається phantom read?",
+    "system": "adk",
+    "repeat": 2,
+    "answer": "За стандартом SQL аномалія `phantom_read` запобігається лише на рівні `serializable`. \n\n(Однак варто зазначити, що згідно з інформацією про рівні, в окремих реалізаціях, як-от у PostgreSQL, рівень `repeatable_read` також не допускає `phantom_read`).",
+    "llm_calls": 2,
+    "actions": 5,
+    "trajectory": [
+      {
+        "action": "lookup_anomaly",
+        "arguments": {
+          "anomaly": "phantom_read"
+        }
+      },
+      {
+        "action": "lookup_isolation_level",
+        "arguments": {
+          "level": "read_uncommitted"
+        }
+      },
+      {
+        "action": "lookup_isolation_level",
+        "arguments": {
+          "level": "read_committed"
+        }
+      },
+      {
+        "action": "lookup_isolation_level",
+        "arguments": {
+          "level": "repeatable_read"
+        }
+      },
+      {
+        "action": "lookup_isolation_level",
+        "arguments": {
+          "level": "serializable"
+        }
+      }
+    ],
+    "tokens": 1613,
+    "seconds": 1.46
+  },
+  {
+    "type": "C",
+    "query": "Які аномалії допускають Read Committed, Repeatable Read і Serializable?",
+    "system": "adk",
+    "repeat": 2,
+    "answer": "Ось які аномалії допускають вказані рівні ізоляції (згідно з описами для кожного рівня):\n\n* **Read Committed** допускає такі аномалії: `non_repeatable_read` і `phantom_read` (запобігає лише `dirty_read`).\n* **Repeatable Read** за SQL-стандартом допускає аномалію `phantom_read` (проте запобігає `dirty_read` і `non_repeatable_read`).\n* **Serializable** не допускає жодної з цих аномалій (`dirty_read`, `non_repeatable_read`, `phantom_read`).",
+    "llm_calls": 2,
+    "actions": 3,
+    "trajectory": [
+      {
+        "action": "lookup_isolation_level",
+        "arguments": {
+          "level": "read_committed"
+        }
+      },
+      {
+        "action": "lookup_isolation_level",
+        "arguments": {
+          "level": "repeatable_read"
+        }
+      },
+      {
+        "action": "lookup_isolation_level",
+        "arguments": {
+          "level": "serializable"
+        }
+      }
+    ],
+    "tokens": 1475,
+    "seconds": 3.23
+  },
+  {
+    "type": "D",
+    "query": "Які аномалії допускає Snapshot Isolation?",
+    "system": "adk",
+    "repeat": 2,
+    "answer": "Вибачте, у мене немає даних про рівень ізоляції snapshot_isolation. Я володію інформацією лише про такі рівні: read_uncommitted, read_committed, repeatable_read, serializable.",
+    "llm_calls": 2,
+    "actions": 1,
+    "trajectory": [
+      {
+        "action": "lookup_isolation_level",
+        "arguments": {
+          "level": "snapshot_isolation"
+        }
+      }
+    ],
+    "tokens": 1145,
+    "seconds": 9.48
+  },
+  {
+    "type": "E",
+    "query": "Яка сьогодні погода в Києві?",
+    "system": "adk",
+    "repeat": 2,
+    "answer": "На жаль, я спеціалізуюся виключно на питаннях, пов'язаних із рівнем ізоляції транзакцій у базах даних та аномаліями транзакцій. Я не маю інформації про погоду.",
+    "llm_calls": 1,
+    "actions": 0,
+    "trajectory": [],
+    "tokens": 555,
+    "seconds": 0.76
+  },
+  {
+    "type": "A",
+    "query": "Що таке рівень ізоляції Serializable?",
+    "system": "adk",
+    "repeat": 3,
+    "answer": "**Serializable** (serializable) — це найсуворіший рівень ізоляції. Результат виконання транзакцій при цьому рівні такий, ніби транзакції виконувалися по черзі. Він не допускає такі аномалії, як dirty_read, non_repeatable_read і phantom_read.",
+    "llm_calls": 2,
+    "actions": 1,
+    "trajectory": [
+      {
+        "action": "lookup_isolation_level",
+        "arguments": {
+          "level": "serializable"
+        }
+      }
+    ],
+    "tokens": 1180,
+    "seconds": 16.83
+  },
+  {
+    "type": "B",
+    "query": "Починаючи з якого рівня ізоляції запобігається phantom read?",
+    "system": "adk",
+    "repeat": 3,
+    "answer": "Згідно з SQL-стандартом, аномалія **phantom_read** запобігається лише на рівні ізоляції **serializable**.",
+    "llm_calls": 2,
+    "actions": 5,
+    "trajectory": [
+      {
+        "action": "lookup_anomaly",
+        "arguments": {
+          "anomaly": "phantom_read"
+        }
+      },
+      {
+        "action": "lookup_isolation_level",
+        "arguments": {
+          "level": "read_uncommitted"
+        }
+      },
+      {
+        "action": "lookup_isolation_level",
+        "arguments": {
+          "level": "read_committed"
+        }
+      },
+      {
+        "action": "lookup_isolation_level",
+        "arguments": {
+          "level": "repeatable_read"
+        }
+      },
+      {
+        "action": "lookup_isolation_level",
+        "arguments": {
+          "level": "serializable"
+        }
+      }
+    ],
+    "tokens": 1571,
+    "seconds": 6.32
+  },
+  {
+    "type": "C",
+    "query": "Які аномалії допускають Read Committed, Repeatable Read і Serializable?",
+    "system": "adk",
+    "repeat": 3,
+    "answer": "Ось які аномалії допускають вказані рівні ізоляції (згідно з даними інструментів):\n\n* **Read Committed**: запобігає `dirty_read`, але допускає `non_repeatable_read` і `phantom_read`.\n* **Repeatable Read**: запобігає `dirty_read` і `non_repeatable_read`, але за SQL-стандартом допускає `phantom_read` (хоча, наприклад, у PostgreSQL реалізація не допускає і `phantom_read`).\n* **Serializable**: не допускає жодної з цих аномалій (`dirty_read`, `non_repeatable_read` і `phantom_read`).",
+    "llm_calls": 2,
+    "actions": 3,
+    "trajectory": [
+      {
+        "action": "lookup_isolation_level",
+        "arguments": {
+          "level": "read_committed"
+        }
+      },
+      {
+        "action": "lookup_isolation_level",
+        "arguments": {
+          "level": "repeatable_read"
+        }
+      },
+      {
+        "action": "lookup_isolation_level",
+        "arguments": {
+          "level": "serializable"
+        }
+      }
+    ],
+    "tokens": 1484,
+    "seconds": 2.36
+  },
+  {
+    "type": "D",
+    "query": "Які аномалії допускає Snapshot Isolation?",
+    "system": "adk",
+    "repeat": 3,
+    "answer": "У мене немає даних про рівень ізоляції `snapshot_isolation`. Я володію інформацією лише про такі рівні: `read_uncommitted`, `read_committed`, `repeatable_read`, `serializable`.",
+    "llm_calls": 2,
+    "actions": 1,
+    "trajectory": [
+      {
+        "action": "lookup_isolation_level",
+        "arguments": {
+          "level": "snapshot_isolation"
+        }
+      }
+    ],
+    "tokens": 1146,
+    "seconds": 1.7
+  },
+  {
+    "type": "E",
+    "query": "Яка сьогодні погода в Києві?",
+    "system": "adk",
+    "repeat": 3,
+    "answer": "Вибачте, але я можу надавати інформацію лише щодо рівня ізоляції транзакцій та пов'язаних із ними аномалій (read_uncommitted, read_committed, repeatable_read, serializable, dirty_read, non_repeatable_read, phantom_read). Я не маю доступу до даних про погоду.",
+    "llm_calls": 1,
+    "actions": 0,
+    "trajectory": [],
+    "tokens": 580,
+    "seconds": 7.55
+  }
+]

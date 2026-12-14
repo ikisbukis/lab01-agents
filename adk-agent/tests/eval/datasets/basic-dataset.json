@@ -1,0 +1,12 @@
+{
+  "eval_cases": [
+    {
+      "eval_case_id": "anomaly_lookup",
+      "prompt": {"role": "user", "parts": [{"text": "Що таке phantom read?"}]}
+    },
+    {
+      "eval_case_id": "missing_object",
+      "prompt": {"role": "user", "parts": [{"text": "Що таке snapshot isolation?"}]}
+    }
+  ]
+}

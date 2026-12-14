@@ -1,0 +1,7 @@
+[
+  {"type": "A", "query": "Що таке рівень ізоляції Serializable?"},
+  {"type": "B", "query": "Починаючи з якого рівня ізоляції запобігається phantom read?"},
+  {"type": "C", "query": "Які аномалії допускають Read Committed, Repeatable Read і Serializable?"},
+  {"type": "D", "query": "Які аномалії допускає Snapshot Isolation?"},
+  {"type": "E", "query": "Яка сьогодні погода в Києві?"}
+]
